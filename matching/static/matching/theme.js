@@ -58,7 +58,7 @@
         isTransitioning = true;
         const overlay = document.createElement('div');
         overlay.className = 'theme-reveal-fallback';
-        overlay.style.backgroundColor = nextTheme === 'dark' ? '#111110' : '#FAF9F6';
+        overlay.style.backgroundColor = nextTheme === 'dark' ? '#101010' : '#FCFCFC';
         overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
         document.body.appendChild(overlay);
 
@@ -128,6 +128,7 @@
                 const clipTo = `circle(${endRadius}px at ${x}px ${y}px)`;
 
                 if (nextTheme === 'dark') {
+                    // Light -> Dark: new dark theme expands smoothly from toggle button
                     root.animate(
                         { clipPath: [clipFrom, clipTo] },
                         {
@@ -138,6 +139,7 @@
                         }
                     );
                 } else {
+                    // Dark -> Light: old dark theme contracts back into toggle button, revealing light
                     root.animate(
                         { clipPath: [clipTo, clipFrom] },
                         {
